@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Graffiti Defied</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="stage-wrap" class="stage-wrap">
+    <canvas id="game-canvas" width="480" height="270"></canvas>
+
+    <div id="gd-menu" class="gd-menu">
+      <div class="gd-raster-fallback" id="gd-raster-fallback"></div>
+      <div id="gd-busy-pill" class="gd-busy-pill" hidden></div>
+
+      <header class="gd-logo-bar">
+        <div id="gd-logo-fallback" class="gd-logo-fallback">
+          <span class="gd-logo-main">GRAFFITI DEFIED</span>
+          <span class="gd-logo-sub" data-i18n>МОТО ТРИАЛ</span>
+        </div>
+      </header>
+
+      <main id="gd-menu-body" class="gd-menu-body">
+        <div class="gd-title-row">
+          <div id="gd-menu-title" class="gd-menu-title" data-i18n>Главное меню</div>
+          <span id="gd-title-meta" class="gd-title-meta" hidden></span>
+        </div>
+
+        <div id="gd-track-toolbar" class="gd-track-toolbar" hidden>
+          <div class="gd-track-tabs" role="tablist">
+            <button id="gd-tab-all" class="gd-tab-btn active" role="tab" aria-selected="true" title="Показать все уровни текущей сложности" data-i18n-title>Все уровни</button>
+            <button id="gd-tab-fav" class="gd-tab-btn fav-tab" role="tab" aria-selected="false" title="Показать избранные уровни (добавление/удаление — ПКМ по уровню)" data-i18n-title>★ Избранное (0)</button>
+          </div>
+          <div class="gd-search-wrap">
+            <input id="gd-track-search" class="gd-track-search" type="text" placeholder="Поиск по названию, .mrg или #номер..." autocomplete="off" data-i18n-placeholder>
+            <button id="gd-search-clear" class="gd-search-clear" title="Очистить поиск" hidden data-i18n-title>×</button>
+          </div>
+          <button id="gd-btn-random" class="gd-tool-btn" title="Случайный уровень" data-i18n-title>Случайный</button>
+          <div class="gd-pager">
+            <button id="gd-page-first" class="gd-page-btn" title="Первая страница (Home)" data-i18n-title>«</button>
+            <button id="gd-page-prev" class="gd-page-btn" title="Предыдущая страница (PgUp)" data-i18n-title>◄</button>
+            <span id="gd-page-info" class="gd-page-info" data-i18n>Стр. 1 / 1</span>
+            <button id="gd-page-next" class="gd-page-btn" title="Следующая страница (PgDn)" data-i18n-title>►</button>
+            <button id="gd-page-last" class="gd-page-btn" title="Последняя страница (End)" data-i18n-title>»</button>
+          </div>
+        </div>
+
+        <div id="gd-track-dl-banner" class="gd-track-dl-banner" hidden>
+          <span id="gd-track-dl-text" class="gd-track-dl-text" data-i18n>Идёт фоновая докачка уровней...</span>
+          <div class="gd-track-dl-bar-wrap"><div id="gd-track-dl-bar" class="gd-track-dl-bar"></div></div>
+        </div>
+
+        <div id="gd-scroll-up" class="gd-scroll-arrow" hidden>▲</div>
+        <div id="gd-menu-items" class="gd-menu-items"></div>
+        <div id="gd-scroll-down" class="gd-scroll-arrow" hidden>▼</div>
+      </main>
+
+      <input id="mod-file-input" type="file" accept=".json" multiple hidden>
+      <input id="mod-level-file-input" type="file" accept=".mrg,.json" multiple hidden>
+      <input id="guest-replay-input" type="file" accept=".json" multiple hidden>
+
+      <footer class="gd-softkeys">
+        <button id="gd-soft-left" class="gd-soft-btn" data-i18n>Ок</button>
+        <span id="gd-soft-hint" class="gd-soft-hint" data-i18n>▲▼ выбор · ◄► значение · Enter Ок · Esc Назад</span>
+        <button id="gd-soft-right" class="gd-soft-btn" data-i18n>Назад</button>
+      </footer>
+    </div>
+
+    <div id="gd-profile-modal" class="gd-profile-modal" hidden>
+      <div class="gd-profile-box" role="dialog" aria-modal="true" aria-labelledby="gd-profile-title">
+        <div id="gd-profile-title" class="gd-profile-title" data-i18n>Имя профиля</div>
+        <div id="gd-profile-sub" class="gd-profile-sub" data-i18n>Введите имя игрока — оно будет отображаться в рекордах, на призраке и при выгрузке повторов.</div>
+        <input id="gd-profile-input" class="gd-profile-input" type="text" maxlength="20" placeholder="Например: ZVX" autocomplete="off" data-i18n-placeholder>
+        <div class="gd-profile-actions">
+          <button id="gd-profile-save" class="gd-tool-btn primary" type="button" data-i18n>Сохранить</button>
+          <button id="gd-profile-skip" class="gd-tool-btn" type="button" data-i18n>Позже</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="gd-drop-banner" class="gd-drop-banner" hidden>
+      <div class="gd-drop-box">
+        <strong data-i18n>Отпустите .mrg / .json файлы</strong>
+        <span data-i18n>Уровни, рекорды/повторы и JSON-моды определятся автоматически</span>
+      </div>
+    </div>
+
+    <div id="gd-lang-modal" class="gd-lang-modal" hidden>
+      <div class="gd-lang-box" role="dialog" aria-modal="true" aria-labelledby="gd-lang-title">
+        <div class="gd-boot-logo">GRAFFITI DEFIED</div>
+        <div id="gd-lang-title" class="gd-lang-title">Выберите язык / Choose Language</div>
+        <div class="gd-lang-actions">
+          <button id="gd-lang-ru" class="gd-lang-btn active" type="button" data-lang="ru">
+            <span class="gd-lang-main">Русский</span>
+            <span class="gd-lang-sub">Russian</span>
+          </button>
+          <button id="gd-lang-en" class="gd-lang-btn" type="button" data-lang="en">
+            <span class="gd-lang-main">English (US)</span>
+            <span class="gd-lang-sub">Английский (США)</span>
+          </button>
+        </div>
+        <div class="gd-lang-hint">◄ ► выбор · Enter подтвердить / Select · Confirm</div>
+      </div>
+    </div>
+
+    <div id="gd-boot-loader" class="gd-boot-loader" hidden>
+      <div class="gd-boot-box" role="dialog" aria-modal="true" aria-labelledby="gd-boot-title">
+        <div class="gd-boot-logo">GRAFFITI DEFIED</div>
+        <div id="gd-boot-title" class="gd-boot-title" data-i18n>Загрузка стартовых уровней...</div>
+        <div class="gd-boot-bar-wrap"><div id="gd-boot-bar" class="gd-boot-bar"></div></div>
+        <div id="gd-boot-meta" class="gd-boot-meta" data-i18n>Подготовка первых 100 уровней и повторов ИИ...</div>
+        <div id="gd-boot-actions" class="gd-boot-actions" hidden>
+          <button id="gd-boot-retry" class="gd-tool-btn primary" type="button" data-i18n>Повторить загрузку</button>
+          <button id="gd-boot-fallback" class="gd-tool-btn" type="button" data-i18n>Запустить с базовыми (3 ур.)</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="gd-exit-screen" class="gd-exit-screen" hidden>
+      <div class="gd-exit-box" role="dialog" aria-modal="true">
+        <div class="gd-exit-title">GRAFFITI DEFIED</div>
+        <div class="gd-exit-sub" data-i18n>Игра завершена. Вы можете закрыть эту вкладку браузера (Ctrl+W).</div>
+        <button id="gd-exit-return" class="gd-tool-btn primary" type="button" data-i18n>Вернуться в игру</button>
+      </div>
+    </div>
+
+    <button id="gd-le-return-btn" class="gd-le-return-btn" type="button" hidden data-i18n>Вернуться в редактор (F4)</button>
+
+    <div id="gd-level-editor" class="gd-editor-overlay" hidden>
+      <div class="gd-ed-topbar">
+        <div class="gd-ed-group">
+          <strong class="gd-ed-brand" data-i18n>РЕДАКТОР УРОВНЕЙ</strong>
+          <input id="gd-le-name" class="gd-ed-input" type="text" value="Мой уровень" maxlength="39" placeholder="Название уровня" data-i18n-placeholder data-i18n-value>
+          <select id="gd-le-diff" class="gd-ed-select" title="Сложность" data-i18n-title>
+            <option value="0" data-i18n>Легко</option>
+            <option value="1" data-i18n>Сложно</option>
+            <option value="2" data-i18n>Про</option>
+            <option value="3" data-i18n>Вызов богов</option>
+          </select>
+          <select id="gd-le-preset" class="gd-ed-select" title="Загрузить заготовку" data-i18n-title>
+            <option value="" data-i18n>Заготовка...</option>
+            <option value="default" data-i18n>Базовая трасса</option>
+            <option value="flat" data-i18n>Прямая</option>
+            <option value="jumps" data-i18n>Трамплины</option>
+            <option value="hills" data-i18n>Холмы</option>
+            <option value="downhill" data-i18n>Спуск</option>
+          </select>
+        </div>
+        <div class="gd-ed-group">
+          <button id="gd-le-test" class="gd-ed-btn primary" type="button" data-i18n>Тест-драйв</button>
+          <button id="gd-le-save-game" class="gd-ed-btn" type="button" title="Добавить в базу игры (и в папку mods/levels, если подключена)" data-i18n-title>Сохранить в mods/levels</button>
+          <button id="gd-le-export-mrg" class="gd-ed-btn" type="button" data-i18n>Скачать .mrg</button>
+          <button id="gd-le-export-json" class="gd-ed-btn" type="button" data-i18n>Скачать .json</button>
+          <button id="gd-le-close" class="gd-ed-btn danger" type="button" data-i18n>Закрыть</button>
+        </div>
+      </div>
+
+      <div class="gd-ed-subbar">
+        <div class="gd-ed-group">
+          <button class="gd-ed-btn active" type="button" data-le-tool="edit" data-i18n>Точки (рисовать / двигать)</button>
+          <button class="gd-ed-btn" type="button" data-le-tool="delete" data-i18n>Удалить точку</button>
+          <button class="gd-ed-btn" type="button" data-le-tool="start" data-i18n>Поставить Старт</button>
+          <button class="gd-ed-btn" type="button" data-le-tool="finish" data-i18n>Поставить Финиш</button>
+        </div>
+        <div class="gd-ed-group">
+          <button id="gd-le-smooth" class="gd-ed-btn" type="button" title="Мягко сгладить перепады высот" data-i18n-title>Сгладить</button>
+          <button id="gd-le-extend" class="gd-ed-btn" type="button" title="Продлить трассу вперёд" data-i18n-title>+130</button>
+          <button id="gd-le-new" class="gd-ed-btn" type="button" title="Сбросить к новой заготовке" data-i18n-title>Новый</button>
+          <button id="gd-le-undo" class="gd-ed-btn" type="button" title="Ctrl+Z" data-i18n>Отмена</button>
+          <button id="gd-le-redo" class="gd-ed-btn" type="button" title="Ctrl+Y" data-i18n>Повтор</button>
+          <button id="gd-le-snap" class="gd-ed-btn" type="button" data-i18n>Сетка: 10</button>
+          <button id="gd-le-zoom-out" class="gd-ed-btn" type="button">-</button>
+          <button id="gd-le-zoom-in" class="gd-ed-btn" type="button">+</button>
+          <button id="gd-le-fit" class="gd-ed-btn" type="button" data-i18n>Вписать</button>
+        </div>
+      </div>
+
+      <div class="gd-ed-canvas-wrap">
+        <canvas id="gd-le-canvas" class="gd-ed-canvas"></canvas>
+      </div>
+
+      <div class="gd-ed-statusbar">
+        <span id="gd-le-status" data-i18n>Готов к редактированию</span>
+        <span data-i18n>ЛКМ: точки/флаги · ПКМ по точке: удалить · ПКМ+движение/WASD: сдвиг · Колесо: масштаб · F: вписать · T: тест</span>
+      </div>
+    </div>
+
+    <div id="gd-custom-editor" class="gd-editor-overlay" hidden>
+      <div class="gd-ed-topbar">
+        <div class="gd-ed-group">
+          <strong class="gd-ed-brand" data-i18n>РЕДАКТОР КАСТОМИЗАЦИИ</strong>
+          <input id="gd-ce-name" class="gd-ed-input" type="text" value="Мой элемент" maxlength="36" placeholder="Название элемента" data-i18n-placeholder data-i18n-value>
+          <select id="gd-ce-cat" class="gd-ed-select" title="Категория элемента" data-i18n-title>
+            <option value="headgear" data-i18n>Головной убор</option>
+            <option value="accessory" data-i18n>Аксессуар</option>
+            <option value="frame" data-i18n>Рама</option>
+            <option value="mod" data-i18n>Обвес</option>
+            <option value="wheel" data-i18n>Колёса</option>
+            <option value="body" data-i18n>Форма райдера</option>
+            <option value="flag" data-i18n>Флаги</option>
+          </select>
+          <input id="gd-ce-author" class="gd-ed-input short" type="text" value="" maxlength="32" placeholder="Автор (необяз.)" data-i18n-placeholder>
+        </div>
+        <div class="gd-ed-group">
+          <button id="gd-ce-import-btn" class="gd-ed-btn" type="button" data-i18n>Открыть JSON</button>
+          <input id="gd-ce-import-input" type="file" accept=".json" hidden>
+          <button id="gd-ce-save-mod" class="gd-ed-btn primary" type="button" data-i18n>Добавить в Моды</button>
+          <button id="gd-ce-export-json" class="gd-ed-btn" type="button" data-i18n>Скачать JSON</button>
+          <button id="gd-ce-close" class="gd-ed-btn danger" type="button" data-i18n>Закрыть</button>
+        </div>
+      </div>
+
+      <div class="gd-ed-workspace">
+        <aside class="gd-ed-panel left">
+          <div class="gd-ed-sec-title" data-i18n>Инструменты</div>
+          <div class="gd-ed-tools-grid">
+            <button class="gd-ed-btn active" type="button" data-ce-tool="poly" data-i18n>Полигон</button>
+            <button class="gd-ed-btn" type="button" data-ce-tool="line" data-i18n>Линия</button>
+            <button class="gd-ed-btn" type="button" data-ce-tool="rect" data-i18n>Прямоуг.</button>
+            <button class="gd-ed-btn" type="button" data-ce-tool="circle" data-i18n>Круг</button>
+            <button class="gd-ed-btn" type="button" data-ce-tool="ellipse" data-i18n>Овал</button>
+            <button class="gd-ed-btn" type="button" data-ce-tool="select" data-i18n>Выбор</button>
+          </div>
+
+          <div class="gd-ed-row-btns">
+            <button id="gd-ce-undo" class="gd-ed-btn" type="button" title="Ctrl+Z" data-i18n>Отмена</button>
+            <button id="gd-ce-redo" class="gd-ed-btn" type="button" title="Ctrl+Y" data-i18n>Повтор</button>
+            <button id="gd-ce-clear" class="gd-ed-btn danger" type="button" data-i18n>Очистить</button>
+          </div>
+          <div class="gd-ed-row-btns">
+            <button id="gd-ce-dup" class="gd-ed-btn" type="button" title="Дублировать выбранную фигуру (Ctrl+D)" data-i18n-title>Дубль</button>
+            <button id="gd-ce-mirror" class="gd-ed-btn" type="button" title="Отразить выбранную фигуру по X" data-i18n-title>Отразить</button>
+            <button id="gd-ce-template" class="gd-ed-btn" type="button" title="Загрузить стартовый шаблон для категории" data-i18n-title>Шаблон</button>
+          </div>
+          <button id="gd-ce-snap" class="gd-ed-btn full" type="button" data-i18n>Привязка: 0.5</button>
+
+          <div class="gd-ed-sec-title" data-i18n>Стиль фигуры</div>
+          <label class="gd-ed-field"><span data-i18n>Цвет:</span>
+            <select id="gd-ce-color" class="gd-ed-select">
+              <option value="primary" data-i18n>Основной (палитра)</option>
+              <option value="outline" data-i18n>Контур</option>
+              <option value="white" data-i18n>Белый</option>
+              <option value="frame" data-i18n>Серый</option>
+              <option value="custom" data-i18n>Свой HEX</option>
+            </select>
+          </label>
+          <input id="gd-ce-hex" class="gd-ed-color-inp" type="color" value="#dc2626" hidden>
+
+          <label class="gd-ed-field"><span data-i18n>Обводка:</span>
+            <select id="gd-ce-stroke-color" class="gd-ed-select">
+              <option value="outline" data-i18n>Контур</option>
+              <option value="primary" data-i18n>Основной (палитра)</option>
+              <option value="white" data-i18n>Белый</option>
+            </select>
+          </label>
+
+          <div class="gd-ed-row-chks">
+            <label class="gd-ed-chk"><input id="gd-ce-fill" type="checkbox" checked> <span data-i18n>Заливка</span></label>
+            <label class="gd-ed-chk"><input id="gd-ce-stroke" type="checkbox" checked> <span data-i18n>Обводка</span></label>
+          </div>
+
+          <label class="gd-ed-field">
+            <span class="gd-ed-field-top"><span data-i18n>Толщина:</span><span id="gd-ce-lw-val" class="gd-ed-val">0.8</span></span>
+            <input id="gd-ce-lw" type="range" min="0.3" max="3.0" step="0.1" value="0.8">
+          </label>
+          <label class="gd-ed-field">
+            <span class="gd-ed-field-top"><span data-i18n>Прозрачность:</span><span id="gd-ce-alpha-val" class="gd-ed-val">100%</span></span>
+            <input id="gd-ce-alpha" type="range" min="0.15" max="1.0" step="0.05" value="1.0">
+          </label>
+
+          <div class="gd-ed-sec-title" data-i18n>Параметры категории</div>
+          <div id="gd-ce-cat-opts" class="gd-ed-cat-opts"></div>
+        </aside>
+
+        <div class="gd-ed-canvas-wrap">
+          <canvas id="gd-ce-canvas" class="gd-ed-canvas"></canvas>
+        </div>
+
+        <aside class="gd-ed-panel right">
+          <div class="gd-ed-sec-head">
+            <span class="gd-ed-sec-title" data-i18n>Живой предпросмотр</span>
+            <button id="gd-ce-prev-zoom" class="gd-ed-mini wide" type="button" title="Переключить приближение предпросмотра" data-i18n-title>Вид: Крупно</button>
+          </div>
+          <canvas id="gd-ce-preview" class="gd-ce-preview-cv"></canvas>
+          <div id="gd-ce-preview-pal" class="gd-ce-preview-pal"></div>
+
+          <div class="gd-ed-sec-title" data-i18n>Слои фигур</div>
+          <div id="gd-ce-layers" class="gd-ed-layers"></div>
+        </aside>
+      </div>
+
+      <div class="gd-ed-statusbar">
+        <span id="gd-ce-status" data-i18n>Готов к рисованию</span>
+        <span data-i18n>Цвет «Основной (палитра)» автоматически перекрашивается в меню Кастомизации</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/wasm_core.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/mrg.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/editors.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

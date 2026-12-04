@@ -1,0 +1,306 @@
+{
+  "format": "graffiti-defied-chunk-manifest",
+  "version": 1,
+  "packId": "c1da545a9a16c56c",
+  "compression": "gdc1-gzip",
+  "totalTracks": 49145,
+  "totalCounts": [
+    14606,
+    12497,
+    14839,
+    7203
+  ],
+  "init": {
+    "id": "easy_000_init",
+    "file": "chunks/easy_000_init.mrgz",
+    "diff": 0,
+    "counts": [
+      100,
+      0,
+      0,
+      0
+    ],
+    "count": 100,
+    "size": 39029,
+    "rawSize": 96830,
+    "aiPasses": 100,
+    "aiFails": 0,
+    "aiGhosts": 100
+  },
+  "easyChunks": [
+    {
+      "id": "easy_001",
+      "file": "chunks/easy_001.mrgz",
+      "diff": 0,
+      "counts": [
+        1000,
+        0,
+        0,
+        0
+      ],
+      "count": 1000,
+      "size": 410003,
+      "rawSize": 1056154,
+      "aiPasses": 1000,
+      "aiFails": 0,
+      "aiGhosts": 1000
+    },
+    {
+      "id": "easy_002",
+      "file": "chunks/easy_002.mrgz",
+      "diff": 0,
+      "counts": [
+        1000,
+        0,
+        0,
+        0
+      ],
+      "count": 1000,
+      "size": 412498,
+      "rawSize": 1043945,
+      "aiPasses": 1000,
+      "aiFails": 0,
+      "aiGhosts": 1000
+    },
+    {
+      "id": "easy_003",
+      "file": "chunks/easy_003.mrgz",
+      "diff": 0,
+      "counts": [
+        1000,
+        0,
+        0,
+        0
+      ],
+      "count": 1000,
+      "size": 434095,
+      "rawSize": 1103304,
+      "aiPasses": 1000,
+      "aiFails": 0,
+      "aiGhosts": 1000
+    },
+    {
+      "id": "easy_004",
+      "file": "chunks/easy_004.mrgz",
+      "diff": 0,
+      "counts": [
+        1000,
+        0,
+        0,
+        0
+      ],
+      "count": 1000,
+      "size": 364681,
+      "rawSize": 931584,
+      "aiPasses": 1000,
+      "aiFails": 0,
+      "aiGhosts": 1000
+    },
+    {
+      "id": "easy_005",
+      "file": "chunks/easy_005.mrgz",
+      "diff": 0,
+      "counts": [
+        1000,
+        0,
+        0,
+        0
+      ],
+      "count": 1000,
+      "size": 477778,
+      "rawSize": 1215353,
+      "aiPasses": 1000,
+      "aiFails": 0,
+      "aiGhosts": 1000
+    },
+    {
+      "id": "easy_006",
+      "file": "chunks/easy_006.mrgz",
+      "diff": 0,
+      "counts": [
+        1000,
+        0,
+        0,
+        0
+      ],
+      "count": 1000,
+      "size": 428403,
+      "rawSize": 1108929,
+      "aiPasses": 1000,
+      "aiFails": 0,
+      "aiGhosts": 1000
+    },
+    {
+      "id": "easy_007",
+      "file": "chunks/easy_007.mrgz",
+      "diff": 0,
+      "counts": [
+        1000,
+        0,
+        0,
+        0
+      ],
+      "count": 1000,
+      "size": 451586,
+      "rawSize": 1152253,
+      "aiPasses": 1000,
+      "aiFails": 0,
+      "aiGhosts": 1000
+    },
+    {
+      "id": "easy_008",
+      "file": "chunks/easy_008.mrgz",
+      "diff": 0,
+      "counts": [
+        1000,
+        0,
+        0,
+        0
+      ],
+      "count": 1000,
+      "size": 459993,
+      "rawSize": 1187977,
+      "aiPasses": 1000,
+      "aiFails": 0,
+      "aiGhosts": 1000
+    },
+    {
+      "id": "easy_009",
+      "file": "chunks/easy_009.mrgz",
+      "diff": 0,
+      "counts": [
+        1000,
+        0,
+        0,
+        0
+      ],
+      "count": 1000,
+      "size": 451601,
+      "rawSize": 1178553,
+      "aiPasses": 1000,
+      "aiFails": 0,
+      "aiGhosts": 1000
+    },
+    {
+      "id": "easy_010",
+      "file": "chunks/easy_010.mrgz",
+      "diff": 0,
+      "counts": [
+        1000,
+        0,
+        0,
+        0
+      ],
+      "count": 1000,
+      "size": 442458,
+      "rawSize": 1136396,
+      "aiPasses": 1000,
+      "aiFails": 0,
+      "aiGhosts": 1000
+    },
+    {
+      "id": "easy_011",
+      "file": "chunks/easy_011.mrgz",
+      "diff": 0,
+      "counts": [
+        1000,
+        0,
+        0,
+        0
+      ],
+      "count": 1000,
+      "size": 393272,
+      "rawSize": 1015961,
+      "aiPasses": 1000,
+      "aiFails": 0,
+      "aiGhosts": 1000
+    },
+    {
+      "id": "easy_012",
+      "file": "chunks/easy_012.mrgz",
+      "diff": 0,
+      "counts": [
+        1000,
+        0,
+        0,
+        0
+      ],
+      "count": 1000,
+      "size": 378243,
+      "rawSize": 994613,
+      "aiPasses": 1000,
+      "aiFails": 0,
+      "aiGhosts": 1000
+    },
+    {
+      "id": "easy_013",
+      "file": "chunks/easy_013.mrgz",
+      "diff": 0,
+      "counts": [
+        1000,
+        0,
+        0,
+        0
+      ],
+      "count": 1000,
+      "size": 465761,
+      "rawSize": 1133827,
+      "aiPasses": 1000,
+      "aiFails": 0,
+      "aiGhosts": 1000
+    },
+    {
+      "id": "easy_014",
+      "file": "chunks/easy_014.mrgz",
+      "diff": 0,
+      "counts": [
+        1000,
+        0,
+        0,
+        0
+      ],
+      "count": 1000,
+      "size": 468371,
+      "rawSize": 1168078,
+      "aiPasses": 1000,
+      "aiFails": 0,
+      "aiGhosts": 1000
+    },
+    {
+      "id": "easy_015",
+      "file": "chunks/easy_015.mrgz",
+      "diff": 0,
+      "counts": [
+        506,
+        0,
+        0,
+        0
+      ],
+      "count": 506,
+      "size": 240752,
+      "rawSize": 602553,
+      "aiPasses": 506,
+      "aiFails": 0,
+      "aiGhosts": 506
+    }
+  ],
+  "restChunks": [
+    {
+      "id": "rest_001",
+      "file": "chunks/rest.mrgz",
+      "diff": -1,
+      "counts": [
+        0,
+        12497,
+        14839,
+        7203
+      ],
+      "count": 34539,
+      "size": 15502176,
+      "rawSize": 38035665,
+      "aiPasses": 30463,
+      "aiFails": 4076,
+      "aiGhosts": 30463
+    }
+  ]
+}
